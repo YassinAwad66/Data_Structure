@@ -1,4 +1,4 @@
-from Assignment1.sorting import OnSquareSorting
+from sorting import OnSquareSorting
 import time
 import random
 
@@ -53,11 +53,11 @@ def merge(left ,right):
         if(left[i]<=right[j]):
             result.append(left[i])
             i+=1
-        else:   
+        else:
             result.append(right[j])
-            j+=1     
+            j+=1
     result.extend(left[i:])
-    result.extend(right[j:])    
+    result.extend(right[j:])
     return result
 
 def merge_sort(arr):
