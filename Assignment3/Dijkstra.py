@@ -1,3 +1,4 @@
+import heapq
 import math
 
 graph = {
@@ -10,48 +11,30 @@ graph = {
 
 
 def dijkstra(graph, source):
+    dist = {node: math.inf for node in graph}
+    parent = {node: None for node in graph}
+    dist[source] = 0
 
-    # Initialization
-    d = {v: math.inf for v in graph}
-    parent = {v: None for v in graph}
+    pq = [(0, source)]
 
-    d[source] = 0
+    while pq:
+        current_dist, u = heapq.heappop(pq)
 
-    # Priority Queue contains all nodes
-    Q = list(graph.keys())
-    print(Q)
+        if current_dist > dist[u]:
+            continue
 
-    # Algorithm
-    while Q:
-
-        # Extract minimum
-        u = min(Q, key=lambda v: d[v])
-        Q.remove(u)
-
-        # For each neighbor v of u
         for v, weight in graph[u]:
+            if current_dist + weight < dist[v]:
+                dist[v] = current_dist + weight
+                parent[v] = u
+                heapq.heappush(pq, (dist[v], v))
 
-            # Only consider nodes still in Q
-            if v in Q:
+    return dist, parent
 
-                # Relaxation
-                if d[u] + weight < d[v]:
-
-                    d[v] = d[u] + weight
-
-                    # Update parent
-                    parent[v] = u
-
-    return d, parent
-
-
-# Run Dijkstra
 source = 0
-
 distances, parents = dijkstra(graph, source)
 
 
-# Print results
 print("Shortest Distances:")
 
 for v in graph:
